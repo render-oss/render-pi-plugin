@@ -107,7 +107,7 @@ describe("vendored Render skills", () => {
       for (const file of markdownFiles(root)) {
         const text = readFileSync(file, "utf8");
         const links = text.matchAll(
-          /(?:\]\(|`)(?:\.\/)?((?:references|assets)\/[A-Za-z0-9._\-/]+\.(?:md|ya?ml|json))/g,
+          /(?:\]\(|`)(?:\.\/)?((?:(?:\.\.\/)+shared\/references|references|assets)\/[A-Za-z0-9._\-/]+\.(?:md|ya?ml|json))/g,
         );
         for (const [, target] of links) {
           checked++;
@@ -143,7 +143,7 @@ describe("vendored Render skills", () => {
     const commit = record.match(/^commit: ([0-9a-f]{40})$/m)?.[1];
 
     expect(source).toBe("https://github.com/render-oss/skills");
-    expect(ref).toMatch(/^(main|skills-v\d+\.\d+\.\d+)$/);
+    expect(ref).toMatch(/^([0-9a-f]{40}|main|skills-v\d+\.\d+\.\d+)$/);
     expect(commit, "no 40-char commit recorded in .sync-source").toBeDefined();
     expect(record).not.toMatch(/^synced:/m);
   });

@@ -94,6 +94,7 @@ describe("package manifest", () => {
       expect(pkg.files, `${excluded} must not be in files`).not.toContain(excluded);
     }
     for (const rel of pkg.files ?? []) {
+      if (rel === "shared/references") continue; // Generated only when skills share references.
       expect(existsSync(join(repoRoot, rel)), `files entry missing: ${rel}`).toBe(true);
     }
   });
@@ -105,9 +106,9 @@ describe("package manifest", () => {
     }
   });
 
-  it("carries the metadata for the v0.2.0 GitHub release", () => {
+  it("carries the metadata for a versioned GitHub release", () => {
     expect(pkg.name).toBe("@render/pi-render");
-    expect(pkg.version).toBe("0.2.0");
+    expect(pkg.version).toMatch(/^\d+\.\d+\.\d+$/);
     expect(pkg.license).toBe("MIT");
     expect(readFileSync(join(repoRoot, "LICENSE"), "utf8")).toContain("MIT License");
     expect(pkg.description?.length ?? 0).toBeGreaterThan(20);
