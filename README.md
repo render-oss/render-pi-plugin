@@ -83,25 +83,6 @@ Test-first; see [`docs/SPEC.md`](./docs/SPEC.md) §7.
 
 ### Updating skills
 
-`renderinc/skills` is the source of truth. Copybara mirrors its distributable files to
-[`render-oss/skills`](https://github.com/render-oss/skills), and this repository syncs from that
-public mirror. `.github/workflows/sync-skills.yml` checks daily at 06:00 UTC and can also be run
-manually; it verifies changes before opening a `skills-sync` pull request.
-
-Run the same sync locally:
-
-```bash
-npm run sync-skills
-npm run sync-skills -- --ref <commit-or-tag>
-npm run sync-skills -- --repo ../../skills --ref main  # local source-of-truth clone
-npm run verify
-```
-
-The script applies the public mirror's source-only eval exclusions and records the resolved source,
-ref, and commit in `skills/.sync-source`. Never edit vendored skills by hand. Keep auto-merge
-disabled unless the repository requires the verify check; then set the
-`SKILLS_SYNC_AUTOMERGE=true` repository Actions variable to allow squash auto-merge.
-
-The public mirror is the release input. Public contributions can temporarily lead the internal
-clone until their reverse-Copybara PR is merged, so compare local-clone output with
-`render-oss/skills` before using it in a release.
+This repository is published automatically. Don't edit it directly; vendored skills in `skills/`
+match [`render-oss/skills`](https://github.com/render-oss/skills), and `skills/.sync-source`
+records the release they came from. Report problems as issues.

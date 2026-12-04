@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { readdirSync, statSync } from "node:fs";
+import { existsSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { beforeAll, describe, expect, it } from "vitest";
@@ -55,6 +55,13 @@ describe("npm pack tarball", () => {
     const assets = packed.filter((path) => path.includes("/assets/"));
     expect(references.length).toBeGreaterThan(40);
     expect(assets.length).toBeGreaterThan(0);
+  });
+
+  it("includes every generated shared reference", () => {
+    const shared = join(repoRoot, "shared/references");
+    if (existsSync(shared)) {
+      for (const name of readdirSync(shared)) expect(packed).toContain(`shared/references/${name}`);
+    }
   });
 
   it("records the vendored-skill provenance", () => {
